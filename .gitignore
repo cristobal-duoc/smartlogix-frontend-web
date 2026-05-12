@@ -1,0 +1,21 @@
+# Dependencias NPM — nunca subir al repo (son cientos de MB)
+node_modules/
+
+# Carpeta de build generada por Vite
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables de entorno locales
+.env
+.env.local
+.env.*.local
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
