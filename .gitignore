@@ -4,6 +4,9 @@ node_modules/
 # Carpeta de build generada por Vite
 dist/
 
+# Reporte de cobertura generado por Vitest (artefacto de build)
+coverage/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

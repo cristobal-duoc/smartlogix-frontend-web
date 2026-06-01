@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -12,6 +13,25 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true
+      }
+    }
+  },
+  // Configuracion de pruebas unitarias con Vitest.
+  // environment jsdom: simula el DOM del navegador para probar componentes React.
+  // coverage v8: mide la cobertura de lineas y exige un minimo del 60%.
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.js',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/main.jsx', 'src/test/**'],
+      thresholds: {
+        lines: 60,
+        functions: 60,
+        statements: 60
       }
     }
   }

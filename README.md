@@ -57,3 +57,20 @@ El proxy en `vite.config.js` redirige `/api` al BFF en `http://localhost:8080`.
 ## Prerequisitos
 
 Tener el BFF corriendo en el puerto 8080 antes de iniciar el frontend.
+
+## Pruebas y cobertura
+
+Pruebas unitarias con **Vitest** + **Testing Library** (entorno jsdom). Cubren los
+servicios (`inventarioService`, `pedidosService`) y los componentes
+(`InventarioPanel`, `PedidosPanel`, `App`) en sus estados de carga, datos, vacío y error.
+
+```bash
+npm install
+npm test               # ejecuta las pruebas
+npm run test:coverage  # ejecuta las pruebas y genera el reporte de cobertura
+```
+
+El reporte HTML queda en `coverage/index.html`. El umbral mínimo está configurado en
+`vite.config.js` (60%); si la cobertura baja de ese valor, el comando falla.
+Cobertura actual de líneas: **100%**.
+
