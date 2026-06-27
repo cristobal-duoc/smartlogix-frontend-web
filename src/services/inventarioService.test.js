@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { getProductos, getProductoPorId } from './inventarioService'
+import { getProductos, getProductoPorId, crearProducto } from './inventarioService'
 
 // Pruebas del servicio de inventario: se simula fetch (global) para verificar
 // que el servicio construye la URL correcta y maneja respuestas OK y de error.
@@ -46,5 +46,14 @@ describe('inventarioService', () => {
     global.fetch.mockResolvedValue({ ok: false, status: 404 })
 
     await expect(getProductoPorId(99)).rejects.toThrow('Producto con id 99 no encontrado')
+  })
+
+  it('crearProducto envía un POST al BFF y retorna el creado', async () => {
+    global.fetch.mockResolvedValue({ ok: true, json: async () => ({ id: 3, nombre: 'Monitor' }) })
+
+    const creado = await crearProducto({ nombre: 'Monitor', stock: 8, bodega: 'Sur', precio: 1000 })
+
+    expect(global.fetch).toHaveBeenCalledWith('/api/bff/productos', expect.objectContaining({ method: 'POST' }))
+    expect(creado.nombre).toBe('Monitor')
   })
 })

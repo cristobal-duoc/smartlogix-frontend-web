@@ -23,9 +23,10 @@ describe('PedidosPanel', () => {
       { id: 3, codigo: 'PED-003', tipo: 'PROGRAMADO', estado: 'ENTREGADO', fechaEntrega: '2026-06-10' }
     ])
     render(<PedidosPanel />)
+    // Se consultan los códigos (únicos) para evitar colisión con las opciones del formulario
     expect(await screen.findByText('PED-001')).toBeInTheDocument()
-    expect(screen.getByText('URGENTE')).toBeInTheDocument()
-    expect(screen.getByText('PROGRAMADO')).toBeInTheDocument()
+    expect(screen.getByText('PED-002')).toBeInTheDocument()
+    expect(screen.getByText('PED-003')).toBeInTheDocument()
     expect(screen.getByText('ENTREGADO')).toBeInTheDocument()
   })
 

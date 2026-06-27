@@ -6,11 +6,14 @@
   "exports": {
     "./InventarioPanel": "./src/components/InventarioPanel/index.jsx",
     "./PedidosPanel": "./src/components/PedidosPanel/index.jsx",
+    "./EnviosPanel": "./src/components/EnviosPanel/index.jsx",
     "./inventarioService": "./src/services/inventarioService.js",
-    "./pedidosService": "./src/services/pedidosService.js"
+    "./pedidosService": "./src/services/pedidosService.js",
+    "./enviosService": "./src/services/enviosService.js"
   },
   "scripts": {
     "dev": "vite",
+    "demo": "vite --mode demo",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",

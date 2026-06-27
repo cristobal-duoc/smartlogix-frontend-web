@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { getPedidos } from './pedidosService'
+import { getPedidos, crearPedido } from './pedidosService'
 
 // Pruebas del servicio de pedidos: se simula fetch para cubrir el caso OK y el de error.
 describe('pedidosService', () => {
@@ -27,5 +27,14 @@ describe('pedidosService', () => {
     global.fetch.mockResolvedValue({ ok: false, status: 503 })
 
     await expect(getPedidos()).rejects.toThrow('Error al obtener pedidos: 503')
+  })
+
+  it('crearPedido envía un POST al BFF y retorna el creado', async () => {
+    global.fetch.mockResolvedValue({ ok: true, json: async () => ({ id: 9, codigo: 'PED-009', tipo: 'URGENTE' }) })
+
+    const creado = await crearPedido({ codigo: 'PED-009', tipo: 'URGENTE', clienteId: '1' })
+
+    expect(global.fetch).toHaveBeenCalledWith('/api/bff/pedidos', expect.objectContaining({ method: 'POST' }))
+    expect(creado.tipo).toBe('URGENTE')
   })
 })
